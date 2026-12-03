@@ -73,10 +73,10 @@ nav {
 /* ─── HERO ─── */
 .hero {
   background: linear-gradient(135deg,#fdf4ff 0%,#fce7f3 50%,#ede9fe 100%);
-  padding: 56px 60px;
-  display: grid; grid-template-columns: 1fr 1fr;
+  padding: 52px 60px;
+  display: grid; grid-template-columns: 1fr 1.08fr;
   gap: 40px; align-items: center;
-  min-height: 300px; position: relative; overflow: hidden;
+  min-height: 320px; position: relative; overflow: hidden;
 }
 .hero::after {
   content: '';
@@ -104,21 +104,114 @@ nav {
 }
 .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(192,38,211,.35); }
 
-/* hero image placeholder */
-.hero-img-box {
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 12px 40px rgba(0,0,0,.1);
-  height: 200px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 13px; color: var(--text-light); font-weight: 500;
-  border: 1px solid #f3e8ff;
-  position: relative; overflow: hidden;
+/* ─── HERO NOTICE CARD (기존 이미지 박스 대체) ─── */
+.hero-notice-box {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  box-shadow: 0 14px 38px rgba(124, 58, 237, 0.14);
+  border: 1.5px solid #e9d5ff;
+  padding: 26px 28px 24px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
 }
-.hero-img-label {
-  position: absolute; top: 14px; left: 14px;
-  font-size: 11px; color: var(--primary); font-weight: 700;
-  background: rgba(192,38,211,.07); padding: 3px 10px; border-radius: 20px;
+.hero-notice-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #c026d3, #7c3aed, #ec4899);
+}
+.hero-notice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.notice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, #c026d3, #7c3aed);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 13px;
+  border-radius: 20px;
+  letter-spacing: .2px;
+  box-shadow: 0 4px 12px rgba(192, 38, 211, 0.25);
+}
+.notice-ping {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #fde047;
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.4);
+  animation: notice-pulse 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes notice-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.45); }
+  50%      { box-shadow: 0 0 0 6px rgba(253, 224, 71, 0.12); }
+}
+.notice-date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f5f3ff;
+  color: var(--primary2);
+  border: 1px solid #ddd6fe;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.notice-slogan {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.55;
+  letter-spacing: -.4px;
+  margin-bottom: 14px;
+  padding-left: 12px;
+  border-left: 3.5px solid var(--primary);
+}
+.notice-slogan span {
+  color: var(--primary);
+}
+.notice-desc {
+  font-size: 13.5px;
+  color: var(--text-mid);
+  line-height: 1.75;
+  margin-bottom: 16px;
+  word-break: keep-all;
+}
+.notice-desc strong {
+  color: var(--primary2);
+  font-weight: 800;
+  background: linear-gradient(transparent 62%, #f3e8ff 62%);
+  padding: 0 2px;
+}
+.notice-idea-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: linear-gradient(135deg, #fdf4ff, #f5f3ff);
+  border: 1px dashed #d8b4fe;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #581c87;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.notice-idea-icon {
+  font-size: 15px;
+  line-height: 1.4;
+  flex-shrink: 0;
 }
 
 /* ─── SECTION BASE ─── */
@@ -148,7 +241,6 @@ nav {
 .tc-slate  { background: linear-gradient(145deg,#f8fafc,#e2e8f0); border-color: #cbd5e1; }
 .tc-teal   { background: linear-gradient(145deg,#f0fdfa,#ccfbf1); border-color: #99f6e4; }
 
-
 .tc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .tc-logo { display: flex; align-items: center; gap: 10px; }
 .tc-icon {
@@ -162,7 +254,6 @@ nav {
 .ic-orange { background: linear-gradient(135deg,#fb923c,#ea580c); }
 .ic-slate  { background: linear-gradient(135deg,#64748b,#1e293b); }
 .ic-teal   { background: linear-gradient(135deg,#2dd4bf,#0d9488); }
-
 
 .tc-name { font-size: 18px; font-weight: 800; }
 .tc-tagline { font-size: 12px; line-height: 1.5; margin-top: 2px; font-weight: 500; }
@@ -365,7 +456,9 @@ a.go { cursor: pointer; }
 .hero > *:nth-child(2) { animation-delay: .15s; }
 
 @media (max-width: 960px) {
-  .hero { grid-template-columns: 1fr; padding: 40px 24px; }
+  .hero { grid-template-columns: 1fr; padding: 40px 24px; gap: 28px; }
+  .hero-notice-box { padding: 22px 20px 20px; }
+  .notice-slogan { font-size: 15.5px; }
   .tool-grid, .cb-grid, .ait-grid { grid-template-columns: 1fr 1fr; }
   .notice-grid { grid-template-columns: 1fr; }
   .section, .chatbot-section, .aitools-section { padding: 50px 24px; }
@@ -414,8 +507,7 @@ a.go { cursor: pointer; }
   </a>
   <ul class="nav-right">
     <li><a href="#">🏠 홈</a></li>
-   <li><a href="의정부시AI업무지원포털사용법.pdf" target="_blank">📋 사용 가이드</a></li>
-
+    <li><a href="의정부시AI업무지원포털사용법.pdf" target="_blank">📋 사용 가이드</a></li>
   </ul>
 </nav>
 
@@ -432,9 +524,32 @@ a.go { cursor: pointer; }
       <button class="btn-hero" style="background: linear-gradient(135deg,#a855f7,#ec4899); opacity:.9;" onclick="window.open('prompt_page.html','_blank')">AI 프롬프트 공개 →</button>
     </div>
   </div>
-  <div class="hero-img-box">
-    <span class="hero-img-label">🏛 의정부시 청사</span>
-    <img src="sumnail9.jpg" alt="의정부시 청사" style="width:100%;height:100%;object-fit:cover;display:block;">
+
+  <!-- ─── 포털 고도화 공지 카드 ─── -->
+  <div class="hero-notice-box" role="region" aria-label="포털 고도화 공지사항">
+    <div class="hero-notice-head">
+      <span class="notice-badge">
+        <span class="notice-ping"></span>
+        📢 NOTICE · 공지사항
+      </span>
+      <span class="notice-date-chip">🚀 2027년 2월 오픈 예정</span>
+    </div>
+
+    <div class="notice-slogan">
+      AI를 잘 몰라도 <span>누구나 쉽게,</span><br>
+      반복적인 업무는 <span>더 빠르게,</span><br>
+      행정업무는 <span>더 스마트하게!</span>
+    </div>
+
+    <p class="notice-desc">
+      AI 업무지원 포털 고도화를 통해 새로운 행정업무 환경을 만들어 나가고자 준비 중에 있으며,
+      <strong>2027년 2월 중 오픈 예정</strong>입니다.
+    </p>
+
+    <div class="notice-idea-box">
+      <span class="notice-idea-icon">💡</span>
+      <span>직원 여러분의 의견 수렴 가능하오니 아이디어 환영합니다. (메일, 전화 등)</span>
+    </div>
   </div>
 </section>
 
